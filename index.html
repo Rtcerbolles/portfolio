@@ -1,1 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Wireframe</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
+    body {
+      background-color: #ececec;
+      font-family: Georgia, serif;
+      color: #222;
+    }
+
+    /* Top Blue Navigation/Header Bar */
+    .top-bar {
+      background-color: #235898;
+      height: 45px;
+      width: 100%;
+    }
+
+    /* Upper Section: Main Banner + Sidebar */
+    .upper-section {
+      display: flex;
+      gap: 24px;
+      padding: 20px 30px 45px 25px;
+      border-bottom: 1px solid #b8b8b8;
+    }
+
+    /* Large Red Feature Box */
+    .hero-box {
+      flex: 2.3;
+      background-color: #b51818;
+      height: 290px;
+      border-radius: 6px;
+    }
+
+    /* Right Sidebar Card ("About me") */
+    .about-card {
+      flex: 1;
+      background-color: #d8d9db;
+      border-radius: 8px;
+      padding: 18px;
+      min-height: 490px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .about-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+
+    .avatar-box {
+      width: 115px;
+      height: 115px;
+      background-color: #b51818;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .about-header h2 {
+      font-size: 1.35rem;
+      font-weight: normal;
+      margin-top: 2px;
+    }
+
+    .portfolio-link {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1947b8;
+      text-decoration: none;
+      font-size: 1.25rem;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .portfolio-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Lower Section: 3 Project Cards */
+    .lower-section {
+      display: flex;
+      gap: 35px;
+      padding: 35px 45px;
+    }
+
+    .project-card {
+      width: 195px;
+      height: 235px;
+      background-color: #d8d9db;
+      border-radius: 8px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-thumbnail {
+      width: 100%;
+      height: 85px;
+      background-color: #b51818;
+      border-radius: 6px;
+    }
+
+    /* Responsive stacking for smaller screens */
+    @media (max-width: 768px) {
+      .upper-section, .lower-section {
+        flex-direction: column;
+      }
+      .about-card, .project-card {
+        width: 100%;
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Blue Bar -->
+  <header class="top-bar"></header>
+
+  <!-- Main Content & Sidebar -->
+  <main class="upper-section">
+    <div class="hero-box"></div>
+
+    <aside class="about-card">
+      <div class="about-header">
+        <div class="avatar-box"></div>
+        <h2>About me</h2>
+      </div>
+      <a href="#portfolio" class="portfolio-link">Link to portfolio</a>
+    </aside>
+  </main>
+
+  <!-- Bottom Row of 3 Cards -->
+  <section class="lower-section">
+    <div class="project-card">
+      <div class="card-thumbnail"></div>
+    </div>
+    <div class="project-card">
+      <div class="card-thumbnail"></div>
+    </div>
+    <div class="project-card">
+      <div class="card-thumbnail"></div>
+    </div>
+  </section>
+
+</body>
+</html>
