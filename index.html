@@ -1,52 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Character encoding and mobile viewport setup -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfolio Wireframe</title>
+  <title>UX &amp; Graphic Design Portfolio | MSU</title>
+
   <style>
+    /* =========================================================
+       1. BASE RESET & SMOOTH SCROLLING
+       ========================================================= */
     * {
-      box-sizing: border-box;
+      box-sizing: border-box; /* Makes padding and borders stay inside element widths */
       margin: 0;
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth; /* Smoothly glides to sections when clicking nav links */
+    }
+
     body {
-      background-color: #ececec;
-      font-family: Georgia, serif;
-      color: #222;
+      background-color: #eaeced; /* Light cool-gray page background */
+      color: #1f2937;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
     }
 
-    /* Top Blue Navigation/Header Bar */
-    .top-bar {
-      background-color: #235898;
-      height: 45px;
-      width: 100%;
+    /* =========================================================
+       2. TOP STICKY NAVIGATION BAR
+       ========================================================= */
+    nav {
+      background-color: #215794; /* MSU / classic deep blue */
+      color: #ffffff;
+      position: sticky; /* Sticks the navbar to the top when scrolling */
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
 
-    /* Upper Section: Main Banner + Sidebar */
-    .upper-section {
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 14px 24px;
       display: flex;
+      justify-content: space-between; /* Title on left, links on right */
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .nav-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+    }
+
+    .nav-links a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 4px 2px;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      border-bottom-color: #ffffff;
+    }
+
+    /* =========================================================
+       3. MAIN PAGE CONTAINER
+       ========================================================= */
+    .page-wrapper {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 32px 24px 60px;
+    }
+
+    /* =========================================================
+       4. TOP SPLIT HERO & ABOUT ME SIDEBAR (2fr / 1fr GRID)
+       ========================================================= */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr; /* Left banner is twice as wide as right sidebar */
       gap: 24px;
-      padding: 20px 30px 45px 25px;
-      border-bottom: 1px solid #b8b8b8;
+      align-items: stretch;
     }
 
-    /* Large Red Feature Box */
-    .hero-box {
-      flex: 2.3;
-      background-color: #b51818;
-      height: 290px;
-      border-radius: 6px;
+    /* Left Column: Crimson Featured Banner */
+    .featured-banner {
+      background-color: #b51717; /* Deep crimson red */
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 44px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
-    /* Right Sidebar Card ("About me") */
-    .about-card {
-      flex: 1;
-      background-color: #d8d9db;
+    .banner-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background-color: rgba(255, 255, 255, 0.16);
+      display: inline-block;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .featured-banner h1 {
+      font-size: 2.35rem;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .featured-banner p {
+      font-size: 1.08rem;
+      color: #f9fafb;
+      max-width: 58ch;
+      margin-bottom: 28px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      width: fit-content;
+      background-color: #ffffff;
+      color: #b51717;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 12px 24px;
       border-radius: 8px;
-      padding: 18px;
-      min-height: 490px;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .cta-button:hover {
+      background-color: #f3f4f6;
+      transform: translateY(-2px);
+    }
+
+    /* Right Column: About Me Sidebar Card */
+    .about-card {
+      background-color: #dcdfe2; /* Light-gray sidebar card */
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -54,102 +164,536 @@
 
     .about-header {
       display: flex;
-      align-items: flex-start;
-      gap: 15px;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
     }
 
-    .avatar-box {
-      width: 115px;
-      height: 115px;
-      background-color: #b51818;
-      border-radius: 6px;
+    .about-portrait {
+      width: 120px;
+      height: 120px;
+      object-fit: cover; /* Crops image cleanly without stretching */
+      object-position: top; /* Keeps head/face centered at the top */
+      border-radius: 10px;
+      border: 2px solid #ffffff;
+      background-color: #cbd5e1;
       flex-shrink: 0;
     }
 
     .about-header h2 {
-      font-size: 1.35rem;
-      font-weight: normal;
-      margin-top: 2px;
+      font-family: Georgia, serif; /* Georgia serif specifically for About Me */
+      font-size: 1.65rem;
+      color: #111827;
+      line-height: 1.2;
     }
 
-    .portfolio-link {
-      font-family: Arial, Helvetica, sans-serif;
-      color: #1947b8;
+    .about-bio {
+      font-size: 0.94rem;
+      color: #1f2937;
+      margin-bottom: 16px;
+    }
+
+    .skills-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .skills-list {
+      padding-left: 20px;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+      color: #1f2937;
+    }
+
+    .skills-list li {
+      margin-bottom: 4px;
+    }
+
+    .about-link {
+      color: #215794;
+      font-weight: 700;
       text-decoration: none;
-      font-size: 1.25rem;
-      text-align: center;
-      margin-bottom: 5px;
+      font-size: 0.95rem;
     }
 
-    .portfolio-link:hover {
+    .about-link:hover {
       text-decoration: underline;
     }
 
-    /* Lower Section: 3 Project Cards */
-    .lower-section {
+    /* =========================================================
+       5. SECTION DIVIDER LINE
+       ========================================================= */
+    .section-divider {
+      border: 0;
+      border-top: 1px solid #cbd5e1;
+      margin: 36px 0;
+    }
+
+    /* =========================================================
+       6. 3-COLUMN FEATURED DISCIPLINE CARDS (#projects)
+       ========================================================= */
+    .discipline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .discipline-card {
+      background-color: #dcdfe2;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      overflow: hidden; /* Clips the crimson header cleanly to the card corners */
       display: flex;
-      gap: 35px;
-      padding: 35px 45px;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
-    .project-card {
-      width: 195px;
-      height: 235px;
-      background-color: #d8d9db;
-      border-radius: 8px;
-      padding: 16px 18px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    .discipline-header {
+      background-color: #b51717;
+      color: #ffffff;
+      padding: 12px 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
     }
 
-    .card-thumbnail {
-      width: 100%;
-      height: 85px;
-      background-color: #b51818;
+    .discipline-body {
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+
+    .discipline-body h3 {
+      font-size: 1.25rem;
+      color: #111827;
+      margin-bottom: 8px;
+    }
+
+    .discipline-body p {
+      font-size: 0.94rem;
+      color: #374151;
+      margin-bottom: 18px;
+    }
+
+    .card-jump-link {
+      color: #b51717;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+
+    .card-jump-link:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================================
+       7. FULL PROJECT GALLERY SECTIONS (#gallery)
+       ========================================================= */
+    .gallery-section {
+      background-color: #ffffff; /* Crisp white container */
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 32px;
+      scroll-margin-top: 76px; /* Prevents sticky navbar from covering section title */
+    }
+
+    .gallery-badge {
+      display: inline-block;
+      background-color: #b51717;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      padding: 4px 12px;
       border-radius: 6px;
+      margin-bottom: 10px;
     }
 
-    /* Responsive stacking for smaller screens */
-    @media (max-width: 768px) {
-      .upper-section, .lower-section {
-        flex-direction: column;
+    .gallery-section h2 {
+      font-size: 1.65rem;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .gallery-subtitle {
+      color: #4b5563;
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+    }
+
+    /* Responsive 3-column grid for project/artwork items */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .project-item {
+      background-color: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .project-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .project-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3; /* Uniform 4:3 framing across all gallery cards */
+      object-fit: cover;
+      display: block;
+      background-color: #eaeced;
+      border-bottom: 1px solid #d1d5db;
+    }
+
+    .project-info {
+      padding: 16px;
+    }
+
+    .project-info h3 {
+      font-size: 1.08rem;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .project-info p {
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+
+    /* =========================================================
+       8. FOOTER
+       ========================================================= */
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: #4b5563;
+      font-size: 0.9rem;
+      border-top: 1px solid #d1d5db;
+      background-color: #ffffff;
+    }
+
+    /* =========================================================
+       9. RESPONSIVE MEDIA QUERY (TABLET & MOBILE <= 850px)
+       ========================================================= */
+    @media (max-width: 850px) {
+      /* Stack the 2-column hero and 3-column discipline cards into 1 column */
+      .hero-grid,
+      .discipline-grid {
+        grid-template-columns: 1fr;
       }
-      .about-card, .project-card {
-        width: 100%;
-        min-height: auto;
+
+      .featured-banner {
+        padding: 32px 24px;
+      }
+
+      .featured-banner h1 {
+        font-size: 1.85rem;
+      }
+
+      .gallery-section {
+        padding: 22px;
       }
     }
   </style>
 </head>
-<body>
+<body id="home">
 
-  <!-- Top Blue Bar -->
-  <header class="top-bar"></header>
+  <!-- =========================================================
+       TOP NAVIGATION BAR
+       ========================================================= -->
+  <nav>
+    <div class="nav-container">
+      <div class="nav-title">UX &amp; Graphic Design Portfolio</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Me</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </div>
+  </nav>
 
-  <!-- Main Content & Sidebar -->
-  <main class="upper-section">
-    <div class="hero-box"></div>
+  <!-- =========================================================
+       MAIN PAGE CONTENT
+       ========================================================= -->
+  <main class="page-wrapper">
 
-    <aside class="about-card">
-      <div class="about-header">
-        <div class="avatar-box"></div>
-        <h2>About me</h2>
+    <!-- TOP SPLIT HERO & ABOUT ME SIDEBAR -->
+    <section class="hero-grid" aria-label="Introduction and About Me">
+
+      <!-- Left Column: Featured Crimson Banner -->
+      <div class="featured-banner">
+        <span class="banner-eyebrow">Michigan State University &bull; UX &amp; Graphic Design</span>
+        <h1>Designing Intuitive Digital Experiences &amp; Visual Stories</h1>
+        <p>
+          Welcome to my design portfolio. Explore my user experience wireframes,
+          interactive prototypes, vector illustrations, and traditional ink studies.
+        </p>
+        <a href="#gallery" class="cta-button">View My Projects</a>
       </div>
-      <a href="#portfolio" class="portfolio-link">Link to portfolio</a>
-    </aside>
+
+      <!-- Right Column: About Me Sidebar Card -->
+      <aside class="about-card" id="about">
+        <div>
+          <div class="about-header">
+            <!-- Place IMG_4755.jpg in the same folder as index.html -->
+            <img
+              src="IMG_4755.jpg"
+              alt="Portrait photo of UX Design student"
+              class="about-portrait"
+            >
+            <h2>About Me</h2>
+          </div>
+
+          <p class="about-bio">
+            I am a sophomore studying at MSU for a major in UX and minor in Graphic Design. I love the idea of creating ways for people to understand technology intuitively. Through thoughtful research, visual storytelling, and clean design systems, I strive to build accessible digital experiences that feel effortless.
+          </p>
+
+          <h3 class="skills-title">Core Skills</h3>
+          <ul class="skills-list">
+            <li>UX Research &amp; Wireframing</li>
+            <li>Figma Interactive Prototyping</li>
+            <li>Adobe Illustrator &amp; Vector Design</li>
+            <li>Traditional &amp; Digital Artwork</li>
+          </ul>
+        </div>
+
+        <a href="#gallery" class="about-link">Link to portfolio &darr;</a>
+      </aside>
+
+    </section>
+
+    <!-- HORIZONTAL DIVIDER -->
+    <hr class="section-divider">
+
+    <!-- 3-COLUMN FEATURED DISCIPLINE CARDS -->
+    <section class="discipline-grid" id="projects" aria-label="Featured Design Disciplines">
+
+      <!-- Card 1: Figma Creations -->
+      <article class="discipline-card">
+        <div>
+          <div class="discipline-header">UI / UX Design</div>
+          <div class="discipline-body">
+            <div>
+              <h3>Figma Creations</h3>
+              <p>User flows, low-to-high fidelity wireframes, interactive prototypes, and scalable UI component libraries.</p>
+            </div>
+            <a href="#figma-gallery" class="card-jump-link">Explore Figma Work &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Artwork -->
+      <article class="discipline-card">
+        <div>
+          <div class="discipline-header">Fine Art &amp; Ink</div>
+          <div class="discipline-body">
+            <div>
+              <h3>Artwork</h3>
+              <p>Pen-and-ink cross-hatching, stippling studies, scratchboard textures, and gestural figure compositions.</p>
+            </div>
+            <a href="#artwork-gallery" class="card-jump-link">Explore Artwork &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Adobe Illustrator -->
+      <article class="discipline-card">
+        <div>
+          <div class="discipline-header">Vector Graphics</div>
+          <div class="discipline-body">
+            <div>
+              <h3>Adobe Illustrator</h3>
+              <p>Brand identity marks, custom interface icon systems, and crisp digital vector illustrations.</p>
+            </div>
+            <a href="#illustrator-gallery" class="card-jump-link">Explore Vector Work &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- =========================================================
+         FULL PROJECT GALLERY (#gallery)
+         ========================================================= -->
+    <div id="gallery">
+
+      <!-- SECTION A: FIGMA CREATIONS -->
+      <section class="gallery-section" id="figma-gallery">
+        <span class="gallery-badge">Section A &bull; UI/UX</span>
+        <h2>Figma Creations</h2>
+        <p class="gallery-subtitle">Interface design, user journeys, and clickable prototypes built in Figma.</p>
+
+        <div class="gallery-grid">
+          <!-- Figma Placeholder 1 -->
+          <article class="project-item">
+            <img
+              src="https://placehold.co/800x600/eaeced/215794?text=Mobile+App+Wireframes"
+              alt="Mobile App Wireframes placeholder preview"
+            >
+            <div class="project-info">
+              <h3>Mobile App Wireframes</h3>
+              <p>End-to-end user flow and low-fidelity wireframes focused on intuitive mobile navigation.</p>
+            </div>
+          </article>
+
+          <!-- Figma Placeholder 2 -->
+          <article class="project-item">
+            <img
+              src="https://placehold.co/800x600/eaeced/215794?text=Interactive+Web+Prototype"
+              alt="Interactive Web Prototype placeholder preview"
+            >
+            <div class="project-info">
+              <h3>Interactive Web Prototype</h3>
+              <p>High-fidelity responsive website prototype featuring micro-interactions and accessibility testing.</p>
+            </div>
+          </article>
+
+          <!-- Figma Placeholder 3 -->
+          <article class="project-item">
+            <img
+              src="https://placehold.co/800x600/eaeced/215794?text=Design+System+%26+Components"
+              alt="Design System and Components placeholder preview"
+            >
+            <div class="project-info">
+              <h3>Design System &amp; Components</h3>
+              <p>Reusable typography scales, color tokens, buttons, and form variants built with Auto Layout.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION B: ARTWORK & VISUAL STUDIES -->
+      <section class="gallery-section" id="artwork-gallery">
+        <span class="gallery-badge">Section B &bull; Traditional Media</span>
+        <h2>Artwork &amp; Visual Studies</h2>
+        <p class="gallery-subtitle">Observational studies exploring value, texture, positive/negative space, and line work.</p>
+
+        <div class="gallery-grid">
+          <!-- Artwork 1 -->
+          <article class="project-item">
+            <img src="IMG_3044.jpg" alt="Giraffe Portrait Study">
+            <div class="project-info">
+              <h3>Giraffe Portrait Study</h3>
+              <p>Pen and ink cross-hatching illustration on paper.</p>
+            </div>
+          </article>
+
+          <!-- Artwork 2 -->
+          <article class="project-item">
+            <img src="IMG_3685.jpg" alt="Raccoon Scratchboard">
+            <div class="project-info">
+              <h3>Raccoon Scratchboard</h3>
+              <p>High-contrast white-on-black scratchboard texture study.</p>
+            </div>
+          </article>
+
+          <!-- Artwork 3 -->
+          <article class="project-item">
+            <img src="IMG_6860.jpg" alt="Feline Stippling Study">
+            <div class="project-info">
+              <h3>Feline Stippling Study</h3>
+              <p>Ink stippling and high-contrast shadow exploration.</p>
+            </div>
+          </article>
+
+          <!-- Artwork 4 -->
+          <article class="project-item">
+            <img src="IMG_6861.jpg" alt="Figure & Movement Ink Study">
+            <div class="project-info">
+              <h3>Figure &amp; Movement Ink Study</h3>
+              <p>Expressive silhouette and stippled ink figure composition.</p>
+            </div>
+          </article>
+
+          <!-- Artwork 5 -->
+          <article class="project-item">
+            <img src="IMG_6862.jpg" alt="Inverted Contrast Composition">
+            <div class="project-info">
+              <h3>Inverted Contrast Composition</h3>
+              <p>Positive and negative space exploration in black and white ink.</p>
+            </div>
+          </article>
+
+          <!-- Artwork 6 -->
+          <article class="project-item">
+            <img src="IMG_6863.jpg" alt="Dynamic Silhouette Study">
+            <div class="project-info">
+              <h3>Dynamic Silhouette Study</h3>
+              <p>Gestural ink brushwork capturing motion and form.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SECTION C: ADOBE ILLUSTRATOR -->
+      <section class="gallery-section" id="illustrator-gallery">
+        <span class="gallery-badge">Section C &bull; Vector Design</span>
+        <h2>Adobe Illustrator</h2>
+        <p class="gallery-subtitle">Scalable vector graphics, brand systems, and custom iconography.</p>
+
+        <div class="gallery-grid">
+          <!-- Illustrator Placeholder 1 -->
+          <article class="project-item">
+            <img
+              src="https://placehold.co/800x600/eaeced/b51717?text=Brand+Logo+%26+Identity"
+              alt="Brand Logo and Identity placeholder preview"
+            >
+            <div class="project-info">
+              <h3>Brand Logo &amp; Identity</h3>
+              <p>Geometric logo marks, typography pairings, and visual identity guidelines.</p>
+            </div>
+          </article>
+
+          <!-- Illustrator Placeholder 2 -->
+          <article class="project-item">
+            <img
+              src="https://placehold.co/800x600/eaeced/b51717?text=Custom+UI+Vector+Icon+Set"
+              alt="Custom UI Vector Icon Set placeholder preview"
+            >
+            <div class="project-info">
+              <h3>Custom UI Vector Icon Set</h3>
+              <p>Pixel-aligned 24px grid icon family designed for clarity across digital interfaces.</p>
+            </div>
+          </article>
+
+          <!-- Illustrator Placeholder 3 -->
+          <article class="project-item">
+            <img
+              src="https://placehold.co/800x600/eaeced/b51717?text=Digital+Vector+Illustration"
+              alt="Digital Vector Illustration placeholder preview"
+            >
+            <div class="project-info">
+              <h3>Digital Vector Illustration</h3>
+              <p>Layered editorial illustration utilizing custom pen-tool paths, gradients, and color harmony.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </div>
   </main>
 
-  <!-- Bottom Row of 3 Cards -->
-  <section class="lower-section">
-    <div class="project-card">
-      <div class="card-thumbnail"></div>
-    </div>
-    <div class="project-card">
-      <div class="card-thumbnail"></div>
-    </div>
-    <div class="project-card">
-      <div class="card-thumbnail"></div>
-    </div>
-  </section>
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer>
+    <p>Created for Intro to Web Design &bull; Michigan State University &bull; 2026</p>
+  </footer>
 
 </body>
 </html>
